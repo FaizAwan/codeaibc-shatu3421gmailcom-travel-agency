@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafarTravels — Pakistan Tours &amp; Travel</title>
+<meta name="description" content="SafarTravels: Hunza, Skardu, Murree, Swat aur Pakistan bhar ke tour packages. Demo website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="SafarTravels home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--primary)"/><path d="M6 20c4-2 7-2 10 0s7 2 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M16 6l2.2 4.6L23 11.4l-3.5 3.4.8 4.9L16 17.4l-4.3 2.3.8-4.9L9 11.4l4.8-.8z" fill="#fff"/></svg>
+      <span class="brand-name">Safar<em>Travels</em></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#packages">Packages</a>
+      <a href="#cities">Cities</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Menu kholen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="hero-kicker">Pakistan ki sair, asaan tareeqay se</p>
+      <h1>Aapka safar, <span class="hl">hamari zimmedari</span></h1>
+      <p class="hero-sub">Hunza se Karachi tak — verified hotels, comfortable transport aur poora khayal. Package chunein, hum baqi sambhaal lein.</p>
+
+      <form class="search-card" id="searchForm" aria-label="Package search">
+        <div class="field">
+          <label for="searchCity">City</label>
+          <select id="searchCity">
+            <option value="">Sab cities</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="searchDate">Jaanay ki tareekh</label>
+          <input type="date" id="searchDate">
+        </div>
+        <div class="field">
+          <label for="searchPersons">Persons</label>
+          <input type="number" id="searchPersons" min="1" max="20" value="2" inputmode="numeric">
+        </div>
+        <button type="submit" class="btn btn-primary btn-search">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Search
+        </button>
+        <p class="search-note" id="searchNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- POPULAR CITIES -->
+  <section class="section" id="cities">
+    <div class="container">
+      <h2 class="section-title">Popular cities</h2>
+      <p class="section-sub">Yeh sab cities mein hum tours chalate hain (demo list).</p>
+      <div class="city-grid" id="cityGrid"></div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="section section-tint" id="packages">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-title">Tour packages</h2>
+          <p class="section-sub">Filter karein city ya budget ke hisaab se.</p>
+        </div>
+        <span class="demo-tag" role="note">Demo data — prices sample hain</span>
+      </div>
+      <div class="filter-bar">
+        <div class="field">
+          <label for="filterCity">City</label>
+          <select id="filterCity"><option value="">Sab cities</option></select>
+        </div>
+        <div class="field">
+          <label for="filterBudget">Max budget (per person)</label>
+          <select id="filterBudget">
+            <option value="">Koi limit nahi</option>
+            <option value="25000">Rs 25,000 se kam</option>
+            <option value="40000">Rs 40,000 se kam</option>
+            <option value="60000">Rs 60,000 se kam</option>
+          </select>
+        </div>
+        <button class="btn btn-ghost" id="clearFilters" type="button">Filters clear karein</button>
+      </div>
+      <div class="pkg-grid" id="pkgGrid" aria-live="polite"></div>
+      <p class="empty-state" id="pkgEmpty" hidden>Koi package nahi mila — filters change kar ke dekhein.</p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Customer reviews</h2>
+      <p class="section-sub">Hamare musafiron ki raye (sample reviews).</p>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-tint" id="faq">
+    <div class="container container-narrow">
+      <h2 class="section-title">FAQs</h2>
+      <p class="section-sub">Aksar poochay janay walay sawalaat.</p>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="section-title">Contact karein</h2>
+        <p class="section-sub">Koi sawaal? Hum se rabta karein — reply 24 ghantay mein.</p>
+        <ul class="contact-list">
+          <li><strong>Phone:</strong> 0300-1234567 (demo)</li>
+          <li><strong>Email:</strong> hello@safartravels.example</li>
+          <li><strong>Office:</strong> Main Boulevard, Gulberg, Lahore (demo)</li>
+        </ul>
+      </div>
+      <form class="contact-card" id="contactForm">
+        <div class="field">
+          <label for="cName">Naam</label>
+          <input type="text" id="cName" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="cMobile">Mobile number</label>
+          <input type="tel" id="cMobile" required inputmode="tel" placeholder="03xx-xxxxxxx">
+        </div>
+        <div class="field">
+          <label for="cMsg">Message</label>
+          <textarea id="cMsg" rows="4" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Message bhejein</button>
+        <p class="form-note" id="contactNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© 2025 SafarTravels — demo website. Saari prices aur details sample hain.</p>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-backdrop" id="bookingModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Band karein">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
